@@ -1,0 +1,377 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #050a08;
+  --bg-surface: rgba(10, 20, 16, 0.72);
+  --surface-border: rgba(39, 64, 54, 0.65);
+  --accent-emerald: #10b981;
+  --accent-mint: #34d399;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 72% 18%, rgba(16, 185, 129, 0.13), transparent 62%),
+    radial-gradient(ellipse 55% 40% at 15% 58%, rgba(16, 185, 129, 0.08), transparent 60%),
+    radial-gradient(ellipse 60% 35% at 80% 85%, rgba(16, 185, 129, 0.09), transparent 60%),
+    linear-gradient(rgba(16, 185, 129, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 64px 64px, 64px 64px;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* Hollow outlined display lettering matching reference hero */
+.hero-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(167, 243, 208, 0.42);
+  letter-spacing: -0.03em;
+}
+
+@media (min-width: 768px) {
+  .hero-outline-text {
+    -webkit-text-stroke: 2px rgba(167, 243, 208, 0.45);
+  }
+}
+
+/* Emerald-obsidian subtle glass card */
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(11, 22, 18, 0.72) 0%,
+    rgba(6, 13, 10, 0.84) 100%
+  );
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(52, 211, 153, 0.14);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(16, 185, 129, 0.42);
+  box-shadow: 0 22px 54px -26px rgba(16, 185, 129, 0.28);
+}
+
+/* Hanging lanyard subtle idle pendulum sway (compositor-only) */
+@keyframes lanyard-sway {
+  0%, 100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+.lanyard-idle-sway {
+  transform-origin: 200px 0px;
+  animation: lanyard-sway 5.8s ease-in-out infinite;
+}
+
+.lanyard-paused {
+  animation-play-state: paused;
+}
+
+/* 3D Flip Card Stage */
+.card-flip-stage {
+  perspective: 1100px;
+}
+
+.card-flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Subtle moving hologram sheen following pointer position */
+.hologram-gloss {
+  background:
+    radial-gradient(
+      260px circle at var(--gloss-x, 50%) var(--gloss-y, 20%),
+      rgba(255, 255, 255, 0.22),
+      rgba(52, 211, 153, 0.14) 32%,
+      rgba(167, 243, 208, 0.06) 52%,
+      transparent 75%
+    ),
+    linear-gradient(
+      125deg,
+      transparent 20%,
+      rgba(52, 211, 153, 0.11) 42%,
+      rgba(255, 255, 255, 0.12) 50%,
+      rgba(16, 185, 129, 0.08) 58%,
+      transparent 80%
+    );
+  background-size: 100% 100%, 200% 200%;
+  background-position: 0 0, var(--gloss-x, 50%) var(--gloss-y, 50%);
+  mix-blend-mode: screen;
+  transition: opacity 260ms ease;
+}
+
+/* Animated emerald circuit path pulse */
+@keyframes circuit-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.circuit-line-active {
+  stroke-dasharray: 6 6;
+  animation: circuit-flow 1.4s linear infinite;
+}
+
+/* Subtle emerald availability pulse */
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-pulse 2.2s ease-in-out infinite;
+}
+
+/* Compositor-only scroll reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 550ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 550ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Marquee divider ribbon */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Smooth modal entrance */
+@keyframes modal-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-panel {
+  animation: modal-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle portrait emerald halo */
+.portrait-halo {
+  box-shadow:
+    0 0 0 1px rgba(52, 211, 153, 0.35),
+    0 0 55px -8px rgba(16, 185, 129, 0.45),
+    inset 0 0 35px rgba(5, 10, 8, 0.7);
+}
+
+/* Editorial monochrome treatment for the real attached portrait */
+.portrait-editorial-img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  filter: grayscale(100%) contrast(1.22) brightness(0.84);
+  -webkit-filter: grayscale(100%) contrast(1.22) brightness(0.84);
+}
+
+/* Exact head-and-shoulders framing for 781x938 portrait inside circular About frame */
+.portrait-crop-about {
+  width: 200%;
+  left: -49%;
+  top: -86.5%;
+}
+
+/* Exact head-and-shoulders framing for 781x938 portrait inside Hero ID card (leaves bottom chest clear for name overlay) */
+.portrait-crop-lanyard {
+  width: 205%;
+  left: -52%;
+  top: -78%;
+}
+
+/* Obsidian studio vignette + subtle emerald rim light to blend background into dark theme */
+.portrait-vignette-about {
+  background:
+    radial-gradient(
+      ellipse 56% 64% at 50% 44%,
+      transparent 40%,
+      rgba(9, 13, 11, 0.52) 66%,
+      rgba(5, 10, 8, 0.92) 86%,
+      #050a08 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 10, 8, 0.58) 0%,
+      transparent 22%,
+      transparent 74%,
+      rgba(5, 10, 8, 0.68) 100%
+    );
+  box-shadow: inset 0 0 28px 6px rgba(16, 185, 129, 0.14);
+}
+
+.portrait-vignette-lanyard {
+  background:
+    radial-gradient(
+      ellipse 60% 56% at 50% 36%,
+      transparent 34%,
+      rgba(7, 11, 10, 0.5) 64%,
+      rgba(5, 10, 8, 0.94) 92%,
+      #050a08 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 10, 8, 0.62) 0%,
+      transparent 20%,
+      rgba(5, 10, 8, 0.3) 62%,
+      rgba(5, 10, 8, 0.94) 88%,
+      #050a08 100%
+    );
+  box-shadow: inset 0 0 22px 2px rgba(16, 185, 129, 0.18);
+}
+
+/* Organization documentation photos: editorial desaturated rest, natural color on hover */
+.org-photo-img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  filter: grayscale(48%) saturate(0.58) contrast(1.08) brightness(0.86);
+  -webkit-filter: grayscale(48%) saturate(0.58) contrast(1.08) brightness(0.86);
+  transition:
+    filter 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    -webkit-filter 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .org-photo-img,
+.group:focus-visible .org-photo-img {
+  filter: grayscale(0%) saturate(1) contrast(1.02) brightness(1);
+  -webkit-filter: grayscale(0%) saturate(1) contrast(1.02) brightness(1);
+}
+
+/* OSIS podium photo (1242x703): full 16:9 focus from face through entire podium calligraphy */
+.org-crop-osis {
+  width: 102%;
+  left: -1%;
+  top: 0%;
+}
+
+/* Pramuka group photo (1242x1242): crop empty ceiling and thin left border strip, focus on pengurus rows */
+.org-crop-pramuka {
+  width: 102.5%;
+  left: -2.2%;
+  top: -80%;
+}
+
+/* Raimuna camp photo (837x803): trims far-right screenshot arrow (>), keeps mountains, tents, and full shirt/pose */
+.org-crop-raimuna {
+  width: 110%;
+  left: -1.5%;
+  top: -60%;
+}
+
+.org-photo-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(6, 18, 13, 0.22) 0%,
+    rgba(5, 10, 8, 0.12) 48%,
+    rgba(5, 10, 8, 0.68) 100%
+  );
+  transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .org-photo-scrim,
+.group:focus-visible .org-photo-scrim {
+  opacity: 0.24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .lanyard-idle-sway,
+  .circuit-line-active,
+  .marquee-track,
+  .status-dot-pulse,
+  .modal-panel {
+    animation: none;
+  }
+  .card-flip-inner,
+  .glass-card,
+  .glass-card:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050a08;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a2f26;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
